@@ -33,7 +33,7 @@ Viết một lần, tuỳ chỉnh cho mọi công việc — tất cả trong m�
 |---|---|
 | Copy nguyên file `.tex` cho mỗi lần ứng tuyển | Thư mục `base/` dùng chung — sửa một lần, áp dụng mọi nơi |
 | Quên cập nhật nội dung trên nhiều bản CV | Các role import trực tiếp từ `base/`, thay đổi tự động lan truyền |
-| Thư mục lộn xộn với nhiều file PDF rời rạc | Mỗi vị trí có thư mục riêng trong `role/`, giữ các phiên bản gọn gàng |
+| Thư mục lộn xộn với nhiều file PDF rời rạc | Mỗi vị trí có thư mục riêng trong `position/` |
 
 ---
 
@@ -54,13 +54,11 @@ nvminh162-cv-latex/
 │       ├── experience.tex         # Kinh nghiệm làm việc
 │       └── awards.tex             # Giải thưởng & chứng chỉ
 │
-├── role/                          # Các phiên bản CV theo vị trí
-│   └── intern-frontend-developer-aipower/
-│       ├── main.tex               # Import từ ../../base/, override cục bộ
-│       └── sections/
-│           └── header.tex         # Header riêng cho vị trí này
+├── position/                      # Các phiên bản CV theo vị trí
+│   └── company-position-role/
+│       └── main.tex               # Mẫu import nội dung CV gốc
 │
-├── projects/                      # Mã nguồn dự án đầy đủ (submodule / tham chiếu)
+├── project/                       # Mã nguồn tham khảo cục bộ, Git bỏ qua
 │
 ├── README.md                      # Tài liệu tiếng Anh
 ├── README-vi.md                   # Tài liệu tiếng Việt
@@ -72,26 +70,14 @@ nvminh162-cv-latex/
 | Thư mục | Mục đích |
 |---|---|
 | `base/` | CV gốc — toàn bộ nội dung dùng chung nằm ở đây. Build trực tiếp để có PDF tổng quát. |
-| `role/<tên-vị-trí>/` | Bản fork nhẹ, import phần lớn section từ `base/` và chỉ override phần khác biệt (VD: tiêu đề header, summary, danh sách project). |
-| `projects/` | Các repository dự án được tham chiếu trong phần Projects của CV. |
+| `position/company-position-role/` | Mẫu để sao chép cho mỗi hồ sơ ứng tuyển. |
+| `project/` | Các repository cục bộ dùng để tham khảo khi tuỳ chỉnh CV. |
 
 ---
 
 ## Cách Hoạt Động
 
-```text
-base/                          role/intern-frontend-developer-aipower/
-├── preamble.tex    ◄──────────── \input{../../base/preamble}
-├── commands.tex    ◄──────────── \input{../../base/commands}
-├── sections/
-│   ├── header.tex                 sections/header.tex  ← Override CỤC BỘ
-│   ├── summary.tex ◄──────────── \input{../../base/sections/summary}
-│   ├── skills.tex  ◄──────────── \input{../../base/sections/skills}
-│   ├── projects.tex◄──────────── \input{../../base/sections/projects}
-│   └── awards.tex  ◄──────────── \input{../../base/sections/awards}
-```
-
-> **Cơ chế override:** Muốn tuỳ chỉnh section nào cho vị trí cụ thể, tạo bản copy cục bộ trong `role/<vị-trí>/sections/` rồi đổi đường dẫn `\input` trong `main.tex` của role đó. Các section còn lại vẫn lấy từ `base/`.
+Mẫu import preamble, các lệnh và các section từ `base/` theo đúng thứ tự trong `base/main.tex`. Mỗi hồ sơ có thể tuỳ chỉnh từng section trong thư mục riêng.
 
 ---
 
@@ -111,61 +97,35 @@ pdflatex main.tex
 
 Kết quả: `base/main.pdf`
 
-### Build CV Cho Vị Trí Cụ Thể
+### Build Mẫu CV Theo Vị Trí
 
 ```powershell
-cd role/intern-frontend-developer-aipower
+cd position/company-position-role
 pdflatex main.tex
 ```
 
-Kết quả: `role/intern-frontend-developer-aipower/main.pdf`
+PDF được lưu tại `position/company-position-role/main.pdf`.
 
 ---
 
 ## Tạo CV Cho Vị Trí Cụ Thể
 
-1. **Tạo thư mục role mới:**
+1. Sao chép thư mục mẫu và đặt tên thư mục mới theo dạng `<công-ty>-<vị-trí>-<vai-trò>`. Dùng chữ thường và dấu gạch nối.
 
     ```powershell
-    mkdir role/backend-engineer-ten-cong-ty/sections
+    Copy-Item -Recurse position/company-position-role position/acme-backend-developer-intern
     ```
 
-2. **Tạo `main.tex`** import từ `base/`:
-
-    ```latex
-    \input{../../base/preamble}
-    \input{../../base/commands}
-
-    \begin{document}
-
-    \input{sections/header}              % ← override cục bộ
-    \input{../../base/sections/summary}
-    \input{../../base/sections/education}
-    \input{../../base/sections/skills}
-    \input{../../base/sections/projects}
-    \input{../../base/sections/awards}
-
-    \end{document}
-    ```
-
-3. **Tạo `sections/header.tex`** với chức danh riêng:
-
-    ```latex
-    \begin{center}
-        {\fontsize{25}{28}\selectfont\bfseries NGUYEN VAN MINH}\\[4pt]
-        {\large\bfseries Backend Engineer}\\[6pt]
-        (+84) 353 999 798 \;|\; ...
-    \end{center}
-    ```
-
-4. **Override thêm section khác** nếu cần — copy file từ `base/sections/`, chỉnh sửa, rồi cập nhật đường dẫn `\input`.
+2. Sao chép các section cần tuỳ chỉnh từ `base/sections/` vào thư mục `sections/` của bản mới. Ví dụ, sao chép `header.tex` để đổi chức danh.
+3. Trong `main.tex` của bản mới, đổi đường dẫn import của từng section đã chỉnh sang file cục bộ, chẳng hạn `\input{sections/header}`. Các section còn lại tiếp tục lấy từ `base/`.
+4. Chạy `pdflatex main.tex` từ thư mục mới.
 
 ---
 
 ## Sử Dụng Trên Overleaf
 
-1. Upload toàn bộ repository dưới dạng file ZIP.
-2. Đặt main document là `base/main.tex` (hoặc `role/<vị-trí>/main.tex` tuỳ mục đích).
+1. Upload file ZIP chứa hai thư mục mã nguồn LaTeX `base/` và `position/`.
+2. Đặt main document là `base/main.tex` hoặc `position/<công-ty>-<vị-trí>-<vai-trò>/main.tex` tuỳ mục đích.
 3. Recompile.
 
 > **Lưu ý:** Không compile trực tiếp các file section riêng lẻ (VD: `sections/projects.tex`) — chúng là các fragment, không phải document độc lập.

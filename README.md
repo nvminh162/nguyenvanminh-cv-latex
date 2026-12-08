@@ -33,7 +33,7 @@ Write once, tailor for every job — all from a single repository.
 |---|---|
 | Duplicating entire `.tex` files for each job application | A shared `base/` with reusable sections — edit once, apply everywhere |
 | Forgetting to update a bullet point across multiple CVs | Role variants import directly from `base/`, so changes propagate automatically |
-| Messy folder of unrelated PDF exports | Each role has its own directory under `role/`, keeping variants organized |
+| Messy folder of unrelated PDF exports | Each role has its own directory under `position/` |
 
 ---
 
@@ -54,13 +54,11 @@ nvminh162-cv-latex/
 │       ├── experience.tex         # Work experience
 │       └── awards.tex             # Awards & certifications
 │
-├── role/                          # Role-specific CV variants
-│   └── intern-frontend-developer-aipower/
-│       ├── main.tex               # Imports from ../../base/, overrides locally
-│       └── sections/
-│           └── header.tex         # Custom header for this role
+├── position/                      # Role-specific CV variants
+│   └── company-position-role/
+│       └── main.tex               # Template that imports the base CV
 │
-├── projects/                      # Full project source repos (submodules / references)
+├── project/                       # Local project references ignored by Git
 │
 ├── README.md                      # English documentation
 ├── README-vi.md                   # Vietnamese documentation
@@ -72,26 +70,14 @@ nvminh162-cv-latex/
 | Directory | Purpose |
 |---|---|
 | `base/` | The canonical CV — all shared content lives here. Build directly for a general-purpose PDF. |
-| `role/<job-name>/` | A lightweight fork that imports most sections from `base/` and overrides only what differs (e.g., header title, summary, selected projects). |
-| `projects/` | Supporting project repositories referenced in the CV's project section. |
+| `position/company-position-role/` | The template to copy for each application. |
+| `project/` | Local project repositories to consult when tailoring the CV. |
 
 ---
 
 ## How It Works
 
-```text
-base/                          role/intern-frontend-developer-aipower/
-├── preamble.tex    ◄──────────── \input{../../base/preamble}
-├── commands.tex    ◄──────────── \input{../../base/commands}
-├── sections/
-│   ├── header.tex                 sections/header.tex  ← LOCAL override
-│   ├── summary.tex ◄──────────── \input{../../base/sections/summary}
-│   ├── skills.tex  ◄──────────── \input{../../base/sections/skills}
-│   ├── projects.tex◄──────────── \input{../../base/sections/projects}
-│   └── awards.tex  ◄──────────── \input{../../base/sections/awards}
-```
-
-> **Override pattern:** To customize any section for a specific role, create a local copy in `role/<job>/sections/` and change the `\input` path in that role's `main.tex`. All other sections continue to pull from `base/`.
+The template imports the preamble, commands, and sections from `base/` in the same order as `base/main.tex`. Each application can override individual sections in its own folder.
 
 ---
 
@@ -111,61 +97,35 @@ pdflatex main.tex
 
 Output: `base/main.pdf`
 
-### Build a Role-Specific CV
+### Build the Position Template
 
 ```powershell
-cd role/intern-frontend-developer-aipower
+cd position/company-position-role
 pdflatex main.tex
 ```
 
-Output: `role/intern-frontend-developer-aipower/main.pdf`
+The PDF is saved to `position/company-position-role/main.pdf`.
 
 ---
 
 ## Creating a Role-Specific CV
 
-1. **Create a new role directory:**
+1. Copy the template to a sibling folder named `<company>-<position>-<role>` in lowercase kebab-case.
 
     ```powershell
-    mkdir role/backend-engineer-company-name/sections
+    Copy-Item -Recurse position/company-position-role position/acme-backend-developer-intern
     ```
 
-2. **Create `main.tex`** that imports from `base/`:
-
-    ```latex
-    \input{../../base/preamble}
-    \input{../../base/commands}
-
-    \begin{document}
-
-    \input{sections/header}              % ← local override
-    \input{../../base/sections/summary}
-    \input{../../base/sections/education}
-    \input{../../base/sections/skills}
-    \input{../../base/sections/projects}
-    \input{../../base/sections/awards}
-
-    \end{document}
-    ```
-
-3. **Create `sections/header.tex`** with the role-specific title:
-
-    ```latex
-    \begin{center}
-        {\fontsize{25}{28}\selectfont\bfseries NGUYEN VAN MINH}\\[4pt]
-        {\large\bfseries Backend Engineer}\\[6pt]
-        (+84) 353 999 798 \;|\; ...
-    \end{center}
-    ```
-
-4. **Override more sections** as needed — just copy the file from `base/sections/`, modify it, and update the `\input` path.
+2. Copy the sections you need to tailor from `base/sections/` into the new folder's `sections/`. For example, copy `header.tex` to update the job title.
+3. In the new folder's `main.tex`, update each customized section's import to its local path, such as `\input{sections/header}`. Keep the imports from `base/` for the other sections.
+4. Run `pdflatex main.tex` from the new folder.
 
 ---
 
 ## Using with Overleaf
 
-1. Upload the entire repository as a ZIP file.
-2. Set the main document to `base/main.tex` (or the desired `role/<job>/main.tex`).
+1. Upload a ZIP containing the LaTeX source directories `base/` and `position/`.
+2. Set the main document to `base/main.tex` or the desired `position/<company>-<position>-<role>/main.tex`.
 3. Recompile.
 
 > **Note:** Do not compile individual section files (e.g., `sections/projects.tex`) directly — they are fragments, not standalone documents.
