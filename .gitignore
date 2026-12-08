@@ -7,4 +7,5 @@
 *.synctex.gz
 *.xdv
 
-projects/*
+/project/*
+!/project/.gitkeep
