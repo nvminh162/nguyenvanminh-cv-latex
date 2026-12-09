@@ -17,33 +17,28 @@
       \item \textbf{Responsibilities}
         \begin{itemize}[itemsep=10pt, topsep=4pt]
           \item Built a \textbf{Solidity contract registry on Ethereum (Sepolia)} for \textbf{contract traceability}.
-            Linked deposit agreements, leases, and amendments by rental case and recorded their
-            \mbox{\textbf{SHA-256 hashes on-chain}} to verify the integrity of signed contracts.
-          \item Integrated \textbf{eKYC} for identity checks and \textbf{SmartCA} for digital signatures
-            in the rental contract workflow.
+            Linked deposit agreements, leases, and amendments by rental case and recorded
+            \textbf{SHA-256 hashes on-chain} to verify signed contracts.
+            Integrated \textbf{eKYC} for identity checks and \textbf{SmartCA} for digital signatures.
           \item Led the technical implementation and built the \textbf{web, mobile, and admin apps}.
-            Developed rental post search and filters, nearby amenities, viewing bookings, and rental tracking,
-            with admin tools for rental post moderation, identity review, and complaints.
-          \item Developed \textbf{Spring Boot APIs for the rental contract lifecycle}, from accepted requests and deposits
-            to lease review and signing. Added lease amendments, monthly invoices, payment receipts,
-            and end-of-lease deposit settlement.
-          \item Organized the core API into modules for accounts, rental posts, contracts, payments, and storage.
-            Routed requests through \textbf{Spring Cloud Gateway} and registered services with \textbf{Eureka}.
+            Developed rental post search and filters, nearby amenities, viewing bookings, rental tracking,
+            and admin moderation. Added \textbf{Socket.IO chat} and \textbf{Agora voice and video calls}.
+          \item Developed \textbf{Spring Boot APIs} for the \textbf{rental contract lifecycle}, covering
+            request approval, deposits, signing, amendments, monthly billing, and deposit settlement.
+            Used \textbf{Spring Cloud Gateway} and \textbf{Eureka} for routing and service discovery.
+            Deployed backend services on \textbf{AWS EC2} and set up \textbf{GitHub Actions CI/CD}
+            to build and publish Docker images to \textbf{Docker Hub}.
           \item Integrated \textbf{Keycloak sign-in and role-based access} for tenants, landlords, and administrators.
-            Used PostgreSQL for rental records, MongoDB for chat and notifications, and time-limited
-            Amazon S3 links for private files.
-          \item Built a FastAPI rental assistant that uses \textbf{RAG} with keyword and semantic search
+            Used PostgreSQL for rental records and MongoDB for chat and notifications.
+            Stored private files in \textbf{Amazon S3} and issued \textbf{presigned URLs} after checking access permissions.
+          \item Built a \textbf{FastAPI rental assistant} that uses \textbf{RAG} with keyword and semantic search
             in PostgreSQL and pgvector to answer rental questions with citations. Preserved search criteria
-            across follow-up questions and used \textbf{read-only API tools} to retrieve matching rental posts,
-            viewing appointments, and leases within the user's permissions.
-          \item Built \textbf{Socket.IO chat} with message history and private file attachments, and integrated
-            \textbf{Agora voice and video calls} across web and mobile.
-          \item Used \textbf{Kafka} to process rental and account events for in-app, push, and email notifications.
-            Integrated \textbf{Firebase Cloud Messaging (FCM)} for web and mobile push.
-            Used an outbox and deduplication for retries and routed invalid events to a Kafka
+            across follow-up questions and used \textbf{read-only APIs} to retrieve rental posts,
+            viewing appointments, and leases within each user's permissions.
+          \item Used \textbf{Kafka} to process rental and account events for in-app, email, and push notifications,
+            with \textbf{Firebase Cloud Messaging (FCM)} for web and mobile push.
+            Used an outbox and deduplication to handle retries and routed invalid events to a
             \textbf{dead-letter topic (DLT)}.
-          \item Set up a \textbf{CI/CD pipeline} with \textbf{GitHub Actions} to build Docker images
-            for each microservice and push them to \textbf{Docker Hub} for deployment on \textbf{AWS EC2}.
         \end{itemize}
       \item \textbf{Website}\enspace
         \href{https://www.homespace.id.vn/}{\myuline{https://www.homespace.id.vn/}}
