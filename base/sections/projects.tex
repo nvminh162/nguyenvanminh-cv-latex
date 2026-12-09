@@ -23,19 +23,19 @@
             in the rental contract workflow.
           \item Led the technical implementation and built the \textbf{web, mobile, and admin apps}.
             Developed \textbf{map-based search}, nearby amenities, viewing bookings, and rental tracking,
-            with admin tools for listing moderation, identity review, and complaints.
+            with admin tools for rental post moderation, identity review, and complaints.
           \item Built a property management workspace where landlords can edit \textbf{floor and room layouts},
-            link listings and leases to rooms, and track \textbf{occupancy} and pending tasks.
+            link rental posts and leases to rooms, and track \textbf{occupancy} and pending tasks.
           \item Developed \textbf{Spring Boot APIs for the rental lifecycle}, from accepted requests and deposits
             to lease review and signing. Added lease amendments, monthly invoices, payment receipts,
             and end-of-lease deposit settlement.
-          \item Organized the core API into modules for accounts, listings, contracts, payments, and storage.
+          \item Organized the core API into modules for accounts, rental posts, contracts, payments, and storage.
             Routed requests through \textbf{Spring Cloud Gateway} and registered services with \textbf{Eureka}.
           \item Integrated \textbf{Keycloak sign-in and role-based access} for tenants, landlords, and administrators.
             Used PostgreSQL for rental records, MongoDB for chat and notifications, and time-limited
             Amazon S3 links for private files.
           \item Built a \textbf{FastAPI assistant} that combines \textbf{keyword and semantic search} using PostgreSQL
-            and pgvector. It cites help articles and queries read-only APIs for listings, viewings, and leases.
+            and pgvector. It cites help articles and queries read-only APIs for rental posts, viewings, and leases.
           \item Built an admin workflow to upload, review, publish, and reindex \textbf{help articles},
             with \textbf{version history} so content could be updated independently of the application.
           \item Built \textbf{Socket.IO chat} with message history and private file attachments, and integrated
