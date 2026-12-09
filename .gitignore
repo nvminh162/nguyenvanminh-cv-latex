@@ -9,3 +9,6 @@
 
 /project/*
 !/project/.gitkeep
+
+/position/*
+!/position/company-position-role/
