@@ -3,7 +3,32 @@
 \resumeSubHeadingListStart
 
   \resumeProjectHeading
-    {\textbf{HomeSpace - Home rental platform}}
+    {\textbf{Chatly - Real-time Messaging \& Social Networking Platform}}
+    {Mar 2026 -- Jun 2026}
+    \resumeItemListStart
+      \item \textbf{Description}:\enspace A cross-platform messaging and social networking application
+        supporting private and group chats, voice and video calls, social feeds, Stories, and Reels.
+      \item \textbf{Technologies}:\enspace Java, Spring Boot, Spring Security, TypeScript, React, React Native,
+        Zustand, WebSocket, STOMP, PostgreSQL, MongoDB, Redis, AWS S3, Docker.
+      \item \textbf{Responsibilities}:
+        \begin{itemize}[itemsep=4pt, topsep=4pt]
+          \item Implemented \textbf{JWT authentication} using Spring Security and Redis token blacklisting.
+            Developed device-based session management, remote session revocation, GeoIP location tracking,
+            and asynchronous email alerts for concurrent logins.
+          \item Developed \textbf{real-time messaging and social feed features} using WebSocket and STOMP,
+            including typing indicators, read receipts, rich text messaging, and live feed updates.
+          \item Used \textbf{Axios} to call REST APIs and \textbf{Zustand} to manage authentication state in React and React Native.
+            Restored sessions on startup and cleared stored tokens on logout.
+          \item Automated \textbf{AWS deployments with GitHub Actions} to build and push images to Docker Hub,
+            then update the backend over SSH using Docker Compose.
+        \end{itemize}
+      \item \textbf{Repository}:\enspace
+        \href{https://github.com/nvminh162/chatly-social-platform}{\underline{https://github.com/nvminh162/chatly-social-platform}}
+    \resumeItemListEnd
+
+  \newpage
+  \resumeProjectHeading
+    {\textbf{HomeSpace - AI and Blockchain-Integrated Property Rental Platform}}
     {Aug 2026 -- Dec 2026}
     \resumeItemListStart
       \item \textbf{Description}:\enspace HomeSpace -- A smart housing search and rental platform integrating AI and blockchain
@@ -11,11 +36,9 @@
       \item \textbf{Technologies}:\enspace Java, Spring Boot, TypeScript, Next.js, React, React Native,
         FastAPI, Solidity, Ethereum, PostgreSQL, MongoDB, Keycloak, Kafka, Firebase Cloud Messaging, Docker
 
-      % Keep the heading and technology stack together on the first page.
-      \newpage
       \item \textbf{Responsibilities}:
         \begin{itemize}[itemsep=10pt, topsep=4pt]
-          \item Built a \textbf{Solidity contract registry on Ethereum (Sepolia)} for \textbf{contract traceability}.
+          \item Built a \textbf{Solidity smart contract on Ethereum (Sepolia)} to register and track rental documents.
             Linked deposit agreements, leases, and amendments by rental case and recorded
             \textbf{SHA-256 hashes on-chain} to verify signed contracts.
             Integrated \textbf{eKYC} for identity checks and \textbf{SmartCA} for digital signatures.
@@ -27,13 +50,13 @@
             Used \textbf{Spring Cloud Gateway} and \textbf{Eureka} for routing and service discovery.
             Deployed backend services on \textbf{AWS EC2} and set up \textbf{GitHub Actions CI/CD}
             to build and publish Docker images to \textbf{Docker Hub}.
-          \item Integrated \textbf{Keycloak sign-in and role-based access} for tenants, landlords, and administrators.
+          \item Integrated \textbf{Keycloak sign-in and RBAC} for tenants, landlords, and administrators.
             Used PostgreSQL for rental records and MongoDB for chat and notifications.
             Stored private files in \textbf{Amazon S3} and issued \textbf{presigned URLs} after checking access permissions.
-          \item Built a \textbf{FastAPI rental assistant} that uses \textbf{RAG} with keyword and semantic search
-            in PostgreSQL and pgvector to answer rental questions with citations. Preserved search criteria
-            across follow-up questions and used \textbf{read-only APIs} to retrieve rental posts,
-            viewing appointments, and leases within each user's permissions.
+          \item Built a \textbf{FastAPI-powered AI assistant} using LLM function calling for natural language
+            rental searches. Implemented \textbf{RAG} with PostgreSQL and pgvector to provide answers with citations.
+            Trained and integrated a \textbf{Random Forest regression model} using scikit-learn to estimate
+            monthly rental prices based on property characteristics and location.
           \item Used \textbf{Kafka} to process rental and account events for in-app, email, and push notifications,
             with \textbf{Firebase Cloud Messaging (FCM)} for web and mobile push.
             Used an outbox and deduplication to handle retries and routed invalid events to a
