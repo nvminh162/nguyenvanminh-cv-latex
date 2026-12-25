@@ -1,0 +1,6 @@
+# Building the CV
+
+- Whenever you edit the content or layout under `base/` or the user asks for a CV build, run `pwsh -File ./build.ps1` from the repository root without waiting for a reminder.
+- Build `base/main.tex` and publish the result only to `public/NguyenVanMinh_FullStack_CV.pdf`. Check the page count and visually inspect the result. If compilation fails, preserve the last good PDF and report the error.
+- Keep generated PDFs out of `base/`. Never copy the public PDF into the portfolio, CV website, or GitHub profile repositories. When asked to commit, include the updated public PDF with the LaTeX sources.
+- Build role-specific CVs inside their own `position/<company-position-role>/` directories. Keep them out of `public/` unless the user explicitly requests publication.

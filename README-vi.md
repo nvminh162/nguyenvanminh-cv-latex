@@ -40,7 +40,9 @@ Viết một lần, tuỳ chỉnh cho mọi công việc — tất cả trong m�
 ## Cấu Trúc Thư Mục
 
 ```text
-nvminh162-cv-latex/
+nguyenvanminh-cv-latex/
+├── build.ps1
+├── public/
 ├── base/                          # Nội dung CV chung (nguồn dữ liệu duy nhất)
 │   ├── main.tex                   # File entry point chính
 │   ├── preamble.tex               # Packages, page geometry, fonts
@@ -91,11 +93,10 @@ Mẫu import preamble, các lệnh và các section từ `base/` theo đúng th�
 ### Build CV Gốc
 
 ```powershell
-cd base
-pdflatex main.tex
+pwsh -File ./build.ps1
 ```
 
-Kết quả: `base/main.pdf`
+Kết quả: [public/NguyenVanMinh_FullStack_CV.pdf](public/NguyenVanMinh_FullStack_CV.pdf) · [Build requirements and automatic updates](README.md#build-the-base-cv)
 
 ### Build Mẫu CV Theo Vị Trí
 

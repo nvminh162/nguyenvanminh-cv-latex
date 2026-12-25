@@ -40,7 +40,9 @@ Write once, tailor for every job — all from a single repository.
 ## Repository Structure
 
 ```text
-nvminh162-cv-latex/
+nguyenvanminh-cv-latex/
+├── build.ps1                      # Build and validate the public CV
+├── public/                        # Published base PDF
 ├── base/                          # Shared CV content & layout (single source of truth)
 │   ├── main.tex                   # Base document entry point
 │   ├── preamble.tex               # Packages, page geometry, fonts
@@ -91,11 +93,12 @@ The template imports the preamble, commands, and sections from `base/` in the sa
 ### Build the Base CV
 
 ```powershell
-cd base
-pdflatex main.tex
+pwsh -File ./build.ps1
 ```
 
-Output: `base/main.pdf`
+Run from the repository root with PowerShell 7.3+, `pdflatex`, and `pdfinfo`. Commit [the PDF](public/NguyenVanMinh_FullStack_CV.pdf) with the sources. When a push to `master` changes the base LaTeX files without updating the PDF, GitHub Actions builds and commits it.
+
+The [CV website](https://nguyenvanminh.cv/NguyenVanMinh_FullStack_CV.pdf) and portfolio read the [published PDF](https://raw.githubusercontent.com/nvminh162/nguyenvanminh-cv-latex/master/public/NguyenVanMinh_FullStack_CV.pdf) at runtime. The GitHub profile refreshes its previews every six hours or when its Update README workflow runs manually. Keep application-specific PDFs under `position/`.
 
 ### Build the Position Template
 
