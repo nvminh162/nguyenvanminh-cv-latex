@@ -1,3 +1,9 @@
+# Protect the public CV
+
+- Keep the exact path `public/NguyenVanMinh_FullStack_CV.pdf`, including capitalization. The CV website, portfolio, and GitHub profile depend on it.
+- Before deleting, moving, or renaming this file, even during cleanup or through a script, ask the user and wait for explicit approval for that specific change. Explain which links would break. A general request to build, update, or clean the repository does not grant approval.
+- You may update the PDF contents at the same path without asking. Keep the existing file in place until the replacement has been validated.
+
 # Building the CV
 
 - Whenever you edit the content or layout under `base/` or the user asks for a CV build, run `pwsh -File ./build.ps1` from the repository root without waiting for a reminder.
